@@ -9,6 +9,24 @@ and native Omarchy popup menus.
 
 import sys
 import os
+
+_RUST_TOOLS = os.path.expanduser(
+    os.environ.get("DAEMONOS_RUST_TOOLS", "~/.local/lib/daemonos-rust/omarchy-tools")
+)
+_RUST_FAST_CMDS = {
+    "status", "toggle-strict", "toggle-sound", "reset-stats",
+    "allow", "disallow", "allow-site", "allow-domain",
+    "disallow-site", "disallow-domain", "block-domain", "unblock-domain",
+    "help", "--help", "-h",
+}
+if (
+    __name__ == "__main__"
+    and os.environ.get("OMARCHY_STUDY_FOCUS_FORCE_PYTHON") != "1"
+    and os.access(_RUST_TOOLS, os.X_OK)
+):
+    _sub = sys.argv[1] if len(sys.argv) > 1 else "menu"
+    if _sub in _RUST_FAST_CMDS:
+        os.execv(_RUST_TOOLS, ["omarchy-study-focus", "--multicall", "omarchy-study-focus", *sys.argv[1:]])
 import re
 import time
 import json

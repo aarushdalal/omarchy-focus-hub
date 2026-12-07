@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0] - 2026-12-07
+
+- **Native Rust Study Focus Fast-Path CLI (`omarchy-tools` / `omarchy-study-focus`)**:
+  - Updated `bin/omarchy-focus-hub` and `install.sh` to dispatch `status`, `toggle-strict`, `toggle-sound`, `reset-stats`, and allow/block domain CLI operations natively via Rust `omarchy-tools` (`91.8 ms -> 4.3 ms`, **21.5x** faster, `-95.4%` CPU) with automatic fallback to Python for interactive session/menu daemon workflows.
+  - Added scrubbed Rust workspace (`rust/`) and prebuilt `omarchy-tools-linux-x86_64.tar.gz` asset with `SIGPIPE` `SIG_DFL` handling.
+- **UI Polish Included**: Included universal 68% black glass backdrop styling commit (`a86c883`).
+
 ## [1.2.0] - 2026-11-02
 
 - Refine Focus Hub with compact accessible tabs, short directional crossfades and balanced theme-colored glass.
