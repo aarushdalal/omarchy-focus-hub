@@ -100,13 +100,16 @@ do_install() {
 
   # Install or build native Rust omarchy-tools fast-path CLI (with Python fallback preserved)
   local rust_lib_dir="$HOME/.local/lib/daemonos-rust"
+  local rust_src="${DAEMONOS_RUST_SRC:-$HOME/Projects/daemonos-rust}"
   run_cmd mkdir -p "$rust_lib_dir"
-  if [[ -f "$SCRIPT_DIR/rust/Cargo.toml" ]] && command -v cargo >/dev/null 2>&1; then
+  if [[ -x "$rust_lib_dir/omarchy-tools" ]]; then
+    echo "Using installed omarchy-tools at $rust_lib_dir/omarchy-tools"
+  elif [[ -f "$rust_src/Cargo.toml" ]] && command -v cargo >/dev/null 2>&1; then
     if (( DRY_RUN )); then
-      echo "[DRY-RUN] cargo build --release --manifest-path '$SCRIPT_DIR/rust/Cargo.toml' -p omarchy-tools"
+      echo "[DRY-RUN] cargo build --release --manifest-path '$rust_src/Cargo.toml' -p omarchy-tools"
     else
-      cargo build --release --manifest-path "$SCRIPT_DIR/rust/Cargo.toml" -p omarchy-tools &&
-        install -m 0755 "$SCRIPT_DIR/rust/target/release/omarchy-tools" "$rust_lib_dir/omarchy-tools" || true
+      cargo build --release --manifest-path "$rust_src/Cargo.toml" -p omarchy-tools &&
+        install -m 0755 "$rust_src/target/release/omarchy-tools" "$rust_lib_dir/omarchy-tools" || true
     fi
   elif [[ "$(uname -m)" == "x86_64" ]] && command -v curl >/dev/null 2>&1; then
     local asset_url="https://github.com/aarushdalal/omarchy-focus-hub/releases/download/v1.3.0/omarchy-tools-linux-x86_64.tar.gz"
